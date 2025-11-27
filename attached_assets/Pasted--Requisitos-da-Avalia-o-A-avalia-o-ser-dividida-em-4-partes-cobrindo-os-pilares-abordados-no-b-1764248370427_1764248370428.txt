@@ -1,0 +1,26 @@
+📌 Requisitos da Avaliação
+A avaliação será dividida em 4 partes, cobrindo os pilares abordados no bimestre:
+
+Parte 1: Gestão Ágil e Conceção (Baseado na Missão 6)
+O CEO da GreenEats quer "tudo pronto para ontem", mas a equipe de desenvolvimento está perdida sem direção.
+Como Scrum Master, cria 3 Histórias de Usuário (User Stories) essenciais para o MVP (Produto Mínimo Viável) do sistema, focadas no cadastro de produtos pelos agricultores. Utilize o formato padrão: "Como [perfil], quero [ação], para que [benefício]".
+Desenhe um quadro Kanban simples (colunas) para a execução completa do projeto.
+
+Parte 2: Lógica de Negócio e Validação (Baseado na Missão 9)
+Os agricultores estão cadastrando produtos com preços negativos ou sem descrição, o que causa erros na contabilidade.
+Desenvolva um endpoint de validação (POST /validar-produto). A lógica deve rejeitar o cadastro se:
+O preço for menor ou igual a zero.
+O título do produto tiver menos de 5 caracteres.
+A categoria não for uma das permitidas: ['Fruta', 'Legume', 'Verdura']. O retorno deve ser um JSON a indicar se é válido ou listar os erros.
+
+Parte 3: Arquitetura de API e CRUD (Baseado nas Missões 7 e 8)
+O Problema: A aplicação precisa armazenar e listar os produtos disponíveis de forma dinâmica.
+Implemente a estrutura da API RESTful para a entidade Produto. Define:
+O Modelo de Dados (quais campos a tabela Produtos terá? Ex: id, nome, preco...).
+Quais Métodos HTTP e Rotas (Endpoints) precisas de criar para permitir um CRUD completo (Criar, Ler, Atualizar, Apagar). Exemplo de resposta esperada: GET /produtos - Lista todos os produtos.
+
+Parte 4: Integração Frontend (Baseado na Missão 10)
+O backend está pronto, mas a equipe de frontend não sabe como mostrar os dados na tela.
+Realize a integração para a página de "Listagem de Produtos".
+Em que momento do ciclo de vida do componente Frontend (React/Vue) a requisição deve ser feita?
+Escreve um trecho de código (usando fetch ou axios) que consome a rota GET /produtos e armazena o resultado no estado da aplicação para ser exibido ao usuário.

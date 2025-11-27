@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>GreenEats - Gestão de Produtos</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <span class="logo-icon">🌿</span>
+                <div class="logo-text">
+                    <h1>GreenEats</h1>
+                    <p>Gestão de Produtos Orgânicos</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="create-product-section">
+            <h2>Criar Novo Produto</h2>
+            <form id="product-form" class="product-form">
+                <div class="form-group">
+                    <label for="titulo">Título do Produto *</label>
+                    <input type="text" id="titulo" name="titulo" required placeholder="Ex: Maçã Gala Orgânica">
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="preco">Preço (R$) *</label>
+                        <input type="number" id="preco" name="preco" required min="0.01" step="0.01" placeholder="0.00">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="categoria">Categoria *</label>
+                        <select id="categoria" name="categoria" required>
+                            <option value="">Selecione...</option>
+                            <option value="Fruta">🍎 Fruta</option>
+                            <option value="Legume">🥕 Legume</option>
+                            <option value="Verdura">🥬 Verdura</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="descricao">Descrição</label>
+                    <textarea id="descricao" name="descricao" rows="3" placeholder="Descreva as características do produto..."></textarea>
+                </div>
+                
+                <button type="submit" class="btn-submit">Criar Produto</button>
+                <div id="form-message" class="form-message" style="display: none;"></div>
+            </form>
+        </section>
+
+        <section class="products-section">
+            <div class="section-header">
+                <h2>Listagem de Produtos</h2>
+                <button id="btn-refresh" class="btn-refresh">
+                    <span class="btn-icon">↻</span>
+                    Atualizar Lista
+                </button>
+            </div>
+
+            <div id="demo-message" class="demo-message" style="display: none;">
+                <span class="demo-icon">🎨</span>
+                <div class="demo-text">
+                    <strong>Modo Demonstração</strong>
+                    <p>Exibindo produtos de exemplo. Configure as credenciais do Airtable para ver seus produtos reais.</p>
+                </div>
+            </div>
+
+            <div id="loading" class="loading">
+                <div class="spinner"></div>
+                <p>Carregando produtos...</p>
+            </div>
+
+            <div id="error-message" class="error-message" style="display: none;"></div>
+
+            <div id="products-container" class="products-grid"></div>
+
+            <div id="empty-message" class="empty-message" style="display: none;">
+                <span class="empty-icon">📦</span>
+                <p>Nenhum produto encontrado.</p>
+                <p class="empty-hint">Adicione produtos usando o endpoint POST /produtos</p>
+            </div>
+        </section>
+
+        <section class="api-info">
+            <h3>Endpoints da API</h3>
+            <div class="endpoints-grid">
+                <div class="endpoint-card">
+                    <span class="method post">POST</span>
+                    <code>/validar-produto</code>
+                    <p>Valida dados de um produto</p>
+                </div>
+                <div class="endpoint-card">
+                    <span class="method get">GET</span>
+                    <code>/produtos</code>
+                    <p>Lista todos os produtos</p>
+                </div>
+                <div class="endpoint-card">
+                    <span class="method post">POST</span>
+                    <code>/produtos</code>
+                    <p>Cria um novo produto</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2024 GreenEats - Módulo de Gestão de Produtos</p>
+        </div>
+    </footer>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
